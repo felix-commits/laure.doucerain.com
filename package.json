@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "deno run  --env-file --allow-env --allow-net --allow-write scripts/fetch-images.ts",
+    "fetch": "deno run  --env-file --allow-env --allow-net --allow-write scripts/fetch-images.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
