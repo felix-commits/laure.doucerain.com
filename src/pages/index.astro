@@ -1,15 +1,7 @@
 ---
-import images from '../data/images.json'
-import GalleryItem from '../components/GalleryItem.astro'
+import MySiteLayout from '../layouts/MySiteLayout.astro'
 ---
 
-<html lang="en">
-  <head>
-    <title>Photo Portfolio</title>
-  </head>
-  <body>
-    <section class="gallery">
-      {images.map(img => <GalleryItem image={img} />)}
-    </section>
-  </body>
-</html>
+<MySiteLayout title="Home Page">
+  <p>My page content, wrapped in a layout!</p>
+</MySiteLayout>
