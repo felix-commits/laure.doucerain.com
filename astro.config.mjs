@@ -10,6 +10,9 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-
+  image: {
+    domains: ['data.fiac-editions.fr'],
+    remotePatterns: [{ protocol: 'https' }],
+  },
   adapter: cloudflare(),
 })
