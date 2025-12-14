@@ -7,9 +7,7 @@ const photos = defineCollection({
     collectionName: 'photos',
     updatedField: 'updated',
     contentFields: 'comment',
-    superuserCredentials: {
-      impersonateToken: import.meta.env.PB_TOKEN,
-    },
+    superuserCredentials: { impersonateToken: import.meta.env.PB_TOKEN },
   }),
 })
 

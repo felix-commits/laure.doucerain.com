@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import PhotoCard from './PhotoCard.astro'
+interface Props {
+  photos: CollectionEntry<'photos'>[]
+}
+
+const { photos } = Astro.props as Props
+---
+
+{photos.map(photo => <PhotoCard photo={photo} />)}

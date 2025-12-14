@@ -1,18 +1,11 @@
 ---
-import MySiteLayout from '../layouts/MySiteLayout.astro'
+import type { CollectionEntry } from 'astro:content'
 import { getCollection } from 'astro:content'
-const photos = await getCollection('photos')
+import PhotoGrid from '../components/PhotoGrid.astro'
+import Main from '../layouts/Main.astro'
+const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 20)
 ---
 
-<MySiteLayout title="Home Page">
-  <h1>My photos</h1>
-  <ul>
-    {
-      photos.map(photo => (
-        <li>
-          <a href={`/blog/${photo.id}`}>{photo.data.comment}</a>
-        </li>
-      ))
-    }
-  </ul>
-</MySiteLayout>
+<Main title="Ma Douce">
+  <PhotoGrid photos={photos} />
+</Main>
