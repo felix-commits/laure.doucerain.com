@@ -11,6 +11,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   image: {
+    service: {
+      entrypoint: 'astro/assets/services/compile',
+    },
     domains: ['data.fiac-editions.fr'],
     remotePatterns: [{ protocol: 'https' }],
   },

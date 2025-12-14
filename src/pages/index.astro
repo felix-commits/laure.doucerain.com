@@ -1,7 +1,18 @@
 ---
 import MySiteLayout from '../layouts/MySiteLayout.astro'
+import { getCollection } from 'astro:content'
+const photos = await getCollection('photos')
 ---
 
 <MySiteLayout title="Home Page">
-  <p>My page content, wrapped in a layout!</p>
+  <h1>My photos</h1>
+  <ul>
+    {
+      photos.map(photo => (
+        <li>
+          <a href={`/blog/${photo.id}`}>{photo.data.comment}</a>
+        </li>
+      ))
+    }
+  </ul>
 </MySiteLayout>
