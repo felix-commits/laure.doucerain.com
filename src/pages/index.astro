@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content'
 import { getCollection } from 'astro:content'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Main from '../layouts/Main.astro'
-const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 20)
+const photos: CollectionEntry<'photos'>[] = await getCollection('photos')
 ---
 
 <Main title="Madouce">
