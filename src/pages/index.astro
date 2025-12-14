@@ -6,6 +6,6 @@ import Main from '../layouts/Main.astro'
 const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 20)
 ---
 
-<Main title="Ma Douce">
+<Main title="Madouce">
   <PhotoGrid photos={photos} />
 </Main>
