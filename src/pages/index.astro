@@ -1,11 +1,16 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import { getCollection } from 'astro:content'
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { buildPhotoIndex } from '../utils/photoIndex'
+import PhotoGridIsland from '../components/PhotoGridIsland'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Main from '../layouts/Main.astro'
+
 const photos: CollectionEntry<'photos'>[] = await getCollection('photos')
+const index = buildPhotoIndex(photos)
+const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
 ---
 
 <Main title="Madouce">
+  <PhotoGridIsland photosById={photosById} index={index} client:load />
   <PhotoGrid photos={photos} />
 </Main>
