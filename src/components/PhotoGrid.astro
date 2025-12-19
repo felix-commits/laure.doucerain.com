@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import PhotoCard from './PhotoCard.astro'
-
+import { Image } from 'astro:assets'
 interface Props {
   photos: CollectionEntry<'photos'>[]
 }
@@ -9,77 +8,29 @@ interface Props {
 const { photos } = Astro.props as Props
 ---
 
-<style>
-  /* Hide default cursor */
-  body {
-    cursor: none;
-  }
-
-  /* Custom cursor */
-  .custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 12px;
-    height: 12px;
-    border-radius: 9999px;
-    background-color: black;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition:
-      background-color 0.2s,
-      transform 0.1s;
-    z-index: 9999;
-  }
-
-  /* Hover effect over photo cards */
-  .photo-card:hover ~ .custom-cursor {
-    background-color: rgba(255, 255, 255, 0.016);
-  }
-</style>
-
 <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
   <div
     class="grid
-    place-items-center 
-      grid-cols-1
-      gap-6
-      sm:grid-cols-2
-      md:grid-cols-3
-      lg:grid-cols-4
-      auto-rows-fr"
+    place-items-center
+    grid-cols-1
+    gap-3
+    sm:grid-cols-2
+    md:grid-cols-3
+    lg:grid-cols-4
+    auto-rows-fr"
   >
     {
       photos.map(photo => (
-        <div class="photo-card relative overflow-hidden rounded-2xl bg-neutral-100">
-          <PhotoCard photo={photo} />
+        <div class="photo relative overflow-hidden" data-id={photo.id}>
+          <Image
+            src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
+            alt={photo.data.comment || 'photo'}
+            inferSize={true}
+            quality="low"
+            format="webp"
+          />
         </div>
       ))
     }
   </div>
-
-  <!-- Custom cursor -->
-  <div class="custom-cursor" id="cursor"></div>
-
-  <script type="module">
-    const cursor = document.getElementById('cursor')
-
-    document.addEventListener('mousemove', e => {
-      cursor.style.top = `${e.clientY}px`
-      cursor.style.left = `${e.clientX}px`
-    })
-
-    // Optional: scale cursor slightly when hovering photo
-    const photoCards = document.querySelectorAll('.photo-card')
-    photoCards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)'
-        cursor.style.backgroundColor = 'black'
-      })
-      card.addEventListener('mouseleave', () => {
-        cursor.style.transform = 'translate(-50%, -50%) scale(1)'
-        cursor.style.backgroundColor = 'black'
-      })
-    })
-  </script>
 </section>

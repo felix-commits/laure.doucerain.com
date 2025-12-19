@@ -5,6 +5,7 @@ const photos = defineCollection({
   loader: pocketbaseLoader({
     url: import.meta.env.PB_URL,
     collectionName: 'photos',
+    updatedField: 'updated',
     superuserCredentials: { impersonateToken: import.meta.env.PB_TOKEN },
   }),
 })

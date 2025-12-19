@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { applyFilters, type ActiveFilters, type PhotoIndex } from '../utils/photoIndex'
 import Filters from './Filters'
 
@@ -53,18 +53,22 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
     return applyFilters(index, photosByIdMap, filters)
   }, [index, photosByIdMap, filters])
 
+  useEffect(() => {
+    const visible = new Set(filteredIds.map(String))
+
+    const photos = document.querySelectorAll<HTMLDivElement>('.photo[data-id]')
+
+    photos.forEach(el => {
+      const id = el.dataset.id
+      const isVisible = id && visible.has(id)
+
+      el.classList.toggle('hidden', !isVisible)
+    })
+  }, [filteredIds])
+
   return (
-    <section className='m-4'>
+    <section className="m-4">
       <Filters filters={filters} setFilters={setFilters} index={index} labels={enumLabels} />
-
-      <div className="grid">
-        {filteredIds.map(id => {
-          const photo = photosById[id]
-          if (!photo) return null
-
-          return photo.data.comment
-        })}
-      </div>
     </section>
   )
 }

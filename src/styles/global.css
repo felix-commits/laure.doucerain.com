@@ -1,1 +1,5 @@
 @import 'tailwindcss';
+
+.photo.hidden {
+  display: none;
+}
