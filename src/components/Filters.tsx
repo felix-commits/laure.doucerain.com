@@ -1,5 +1,5 @@
 import * as React from 'react'
-import type { ActiveFilters, PhotoIndex } from '../utils/photoIndex'
+import type { ActiveFilters } from '../utils/photoIndex'
 import Facet from './Facet'
 
 export type FacetKey = 'periods' | 'locations' | 'subjects' | 'techniques' | 'formats'
@@ -9,11 +9,10 @@ type EnumLabels = Record<FacetKey, Record<string, string>>
 type FiltersProps = {
   filters: ActiveFilters
   setFilters: React.Dispatch<React.SetStateAction<ActiveFilters>>
-  index: PhotoIndex
   labels: EnumLabels
 }
 
-export default function Filters({ filters, setFilters, index, labels }: FiltersProps) {
+export default function Filters({ filters, setFilters, labels }: FiltersProps) {
   const updateFacet = React.useCallback(
     (facet: FacetKey, values?: string[]) => {
       setFilters(f => ({
@@ -74,13 +73,13 @@ export default function Filters({ filters, setFilters, index, labels }: FiltersP
         <input
           type="search"
           placeholder="Rechercher dans les commentaires..."
-          className="w-full rounded border px-3 py-2"
+          className="w-full rounded-lg border px-3 py-2"
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
       </div>
 
-      <button className="mt-2 rounded bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
+      <button className="mt-2 rounded-lg bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
         Réinitialiser
       </button>
     </div>

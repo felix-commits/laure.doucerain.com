@@ -10,7 +10,7 @@ const index = buildPhotoIndex(photos)
 const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
 ---
 
-<Main title="Madouce">
+<Main>
   <PhotoGridIsland photosById={photosById} index={index} client:load />
   <PhotoGrid photos={photos} />
 </Main>

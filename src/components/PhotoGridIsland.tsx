@@ -8,7 +8,7 @@ type Props = {
   photosById: Record<string, CollectionEntry<'photos'>>
 }
 
-const enumLabels = {
+export const enumLabels = {
   periods: {
     earlyWorks: 'Premières œuvres',
     late90s: 'Fin des années 90',
@@ -68,7 +68,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
 
   return (
     <section className="m-4">
-      <Filters filters={filters} setFilters={setFilters} index={index} labels={enumLabels} />
+      <Filters filters={filters} setFilters={setFilters} labels={enumLabels} />
     </section>
   )
 }

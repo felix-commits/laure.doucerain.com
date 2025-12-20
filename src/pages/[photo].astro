@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
+import Main from '../layouts/Main.astro'
+import { enumLabels } from '../components/PhotoGridIsland'
+import ChipExclusive from '../components/ChipExclusive.astro'
+import ChipExtensive from '../components/ChipExtensive.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('photos')
+  return posts.map(photo => ({
+    params: { photo: photo.id },
+    props: { photo },
+  }))
+}
+
+interface Props {
+  photo: CollectionEntry<'photos'>
+}
+
+const { photo } = Astro.props as Props
+---
+
+<Main>
+  <Image
+    src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
+    alt={photo.data.comment || photo.data.id}
+    inferSize={true}
+    quality="high"
+    format="webp"
+  />
+  <div class="flow-root p-4">
+    <dl class="-my-3 divide-y divide-gray-200 text-sm">
+      <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
+      <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
+      <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
+      <ChipExtensive name="Technique" data={photo.data.techniques} labels={enumLabels.techniques} />
+      <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
+    </dl>
+  </div>
+</Main>

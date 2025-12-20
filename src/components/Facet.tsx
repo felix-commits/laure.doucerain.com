@@ -28,7 +28,7 @@ export default function Facet({ name, facetKey, labels, active, onChange }: Face
               key={key}
               type="button"
               onClick={() => toggle(key)}
-              className={`px-3 py-1 rounded border text-sm transition ${
+              className={`px-3 py-1 rounded-lg border text-sm transition ${
                 isOn ? 'bg-black text-white border-black' : 'bg-white hover:bg-gray-100'
               }`}
             >
