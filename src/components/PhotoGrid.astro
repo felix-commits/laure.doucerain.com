@@ -12,7 +12,7 @@ const { photos } = Astro.props as Props
   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
     {
       photos.map(photo => (
-        <div class="relative overflow-hidden">
+        <div class="photo relative overflow-hidden" data-id={photo.id}>
           <a href={`/${photo.id}`} class="block">
             <Image
               src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
