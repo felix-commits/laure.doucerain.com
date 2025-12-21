@@ -38,7 +38,7 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
   }, [setFilters])
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 grid md:flex-col">
       <Facet
         name="Période"
         facetKey="periods"
@@ -69,7 +69,7 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
       />
       <Facet name="Format" facetKey="formats" labels={labels.formats} active={filters.formats} onChange={updateFacet} />
 
-      <div className="mt-2">
+      <div className="my-2 flex flex-col gap-2">
         <input
           type="search"
           placeholder="Rechercher dans les commentaires..."
@@ -77,11 +77,10 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
+        <button className="font-mono text-xs rounded-lg bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
+          Réinitialiser
+        </button>
       </div>
-
-      <button className="mt-2 font-mono text-xs rounded-lg bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
-        Réinitialiser
-      </button>
     </div>
   )
 }
