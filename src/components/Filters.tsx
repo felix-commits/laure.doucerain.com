@@ -73,13 +73,13 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
         <input
           type="search"
           placeholder="Rechercher dans les commentaires..."
-          className="w-full rounded-lg border px-3 py-2"
+          className="w-full font-mono text-sm rounded-lg border px-3 py-2"
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
       </div>
 
-      <button className="mt-2 rounded-lg bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
+      <button className="mt-2 font-mono text-xs rounded-lg bg-gray-200 px-3 py-2 hover:bg-gray-300" onClick={clearAll}>
         Réinitialiser
       </button>
     </div>

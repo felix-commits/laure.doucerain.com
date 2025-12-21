@@ -13,7 +13,7 @@ const { photos } = Astro.props as Props
     class="grid
     place-items-center
     grid-cols-1
-    gap-3
+    gap-2
     sm:grid-cols-2
     md:grid-cols-3
     lg:grid-cols-4
@@ -26,6 +26,7 @@ const { photos } = Astro.props as Props
             <Image
               src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
               alt={photo.data.comment || photo.data.id}
+              class="object-contain"
               inferSize={true}
               quality="low"
               format="webp"

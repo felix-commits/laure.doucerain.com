@@ -5,12 +5,18 @@ import PhotoGridIsland from '../components/PhotoGridIsland'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Main from '../layouts/Main.astro'
 
-const photos: CollectionEntry<'photos'>[] = await getCollection('photos')
+const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 30)
 const index = buildPhotoIndex(photos)
 const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
 ---
 
 <Main>
-  <PhotoGridIsland photosById={photosById} index={index} client:load />
-  <PhotoGrid photos={photos} />
+  <div class="flex flex-1 flex-row h-screen">
+    <div class="flex flex-1 h-full overflow-y-auto">
+      <PhotoGrid photos={photos} />
+    </div>
+    <div class="flex w-80">
+      <PhotoGridIsland photosById={photosById} index={index} client:load />
+    </div>
+  </div>
 </Main>

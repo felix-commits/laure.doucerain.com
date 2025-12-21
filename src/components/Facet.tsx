@@ -19,7 +19,7 @@ export default function Facet({ name, facetKey, labels, active, onChange }: Face
 
   return (
     <div>
-      <div className="mb-2 font-semibold">{name}</div>
+      <div className="mb-2 font-mono text-sm font-semibold">{name}</div>
       <div className="flex flex-wrap gap-2">
         {Object.entries(labels).map(([key, label]) => {
           const isOn = active?.includes(key)
@@ -28,7 +28,7 @@ export default function Facet({ name, facetKey, labels, active, onChange }: Face
               key={key}
               type="button"
               onClick={() => toggle(key)}
-              className={`px-3 py-1 rounded-lg border text-sm transition ${
+              className={`px-3 py-1 font-mono rounded-lg border text-xs transition ${
                 isOn ? 'bg-black text-white border-black' : 'bg-white hover:bg-gray-100'
               }`}
             >
