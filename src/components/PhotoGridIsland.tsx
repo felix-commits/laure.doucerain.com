@@ -68,7 +68,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
 
   return (
     <section className="p-4">
-      <div className="flex flex-col flex-1 h-full overflow-y-auto bg-white border border-gray-200 shadow rounded-xl p-4 md:p-5">
+      <div className="flex flex-1 h-full overflow-auto bg-white border border-gray-200 shadow rounded-xl p-4">
         <Filters filters={filters} setFilters={setFilters} labels={enumLabels} />
       </div>
     </section>
