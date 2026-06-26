@@ -28,9 +28,8 @@ export default function Facet({ name, facetKey, labels, active, onChange }: Face
               key={key}
               type="button"
               onClick={() => toggle(key)}
-              className={`px-3 py-1 font-mono rounded-lg border text-xs transition ${
-                isOn ? 'bg-black text-white border-black' : 'bg-white hover:bg-gray-100'
-              }`}
+              aria-pressed={isOn}
+              className={`px-3 py-1 font-mono rounded-lg border text-xs transition-colors theme-chip theme-focus-ring ${isOn ? 'is-active' : ''}`}
             >
               {label}
             </button>

@@ -27,14 +27,14 @@ const { photo } = Astro.props as Props
   <div class="absolute top-4 left-4 z-10">
     <a
       href="/"
-      class="inline-flex items-center px-3 py-2 bg-white border border-gray-200 shadow rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+      class="inline-flex items-center px-3 py-2 border rounded-lg text-sm font-medium theme-button-secondary theme-elevated theme-focus-ring"
     >
       <ArrowLeft class="w-4 h-4 mr-2" />
       Retour à la galerie
     </a>
   </div>
   <div class="flex flex-1 flex-col md:flex-row h-screen">
-    <div class="flex flex-1 h-full items-center justify-center overflow-hidden">
+    <div class="flex flex-1 h-full items-center justify-center overflow-hidden theme-media-bg">
       <Image
         src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
         alt={photo.data.comment || photo.data.id}
@@ -46,8 +46,8 @@ const { photo } = Astro.props as Props
     </div>
 
     <div class="flex justify-center w-full md:w-80 h-1/3 md:h-full">
-      <div class="flex flex-1 overflow-y-auto bg-white border border-gray-200 shadow rounded-xl p-4 my-4 md:mr-4">
-        <dl class="-my-3 divide-y divide-gray-200 text-sm w-full">
+      <div class="flex flex-1 overflow-y-auto border rounded-xl p-4 my-4 md:mr-4 theme-surface theme-elevated">
+        <dl class="-my-3 divide-y text-sm w-full theme-divider">
           <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
           <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
           <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
