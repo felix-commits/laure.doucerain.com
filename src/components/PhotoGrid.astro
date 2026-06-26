@@ -9,7 +9,7 @@ const { photos } = Astro.props as Props
 ---
 
 <section class="w-full pt-4 px-4">
-  <div class="grid grid-cols-1 gap-2 min-[1026px]:grid-cols-2">
+  <div class="grid grid-cols-1 gap-2 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
     {
       photos.map(photo => (
         <div class="photo relative overflow-hidden border rounded-md aspect-4/3 theme-surface-muted theme-border" data-id={photo.id}>
