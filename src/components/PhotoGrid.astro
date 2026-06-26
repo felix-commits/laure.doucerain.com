@@ -8,18 +8,18 @@ interface Props {
 const { photos } = Astro.props as Props
 ---
 
-<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="w-full pt-4 px-4">
   <div class="grid grid-cols-1 gap-2 min-[1026px]:grid-cols-2">
     {
       photos.map(photo => (
-        <div class="photo relative overflow-hidden border rounded-md theme-surface-muted theme-border" data-id={photo.id}>
-          <a href={`/${photo.id}`} class="block rounded-md theme-focus-ring">
+        <div class="photo relative overflow-hidden border rounded-md aspect-[4/3] theme-surface-muted theme-border" data-id={photo.id}>
+          <a href={`/${photo.id}`} class="block h-full rounded-md theme-focus-ring">
             <Image
               src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
               alt={photo.data.comment || photo.data.id}
               width={400}
               height={300}
-              class="w-full h-56 object-cover"
+              class="w-full h-full object-cover"
               quality="low"
               format="webp"
             />

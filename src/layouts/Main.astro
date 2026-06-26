@@ -8,7 +8,7 @@ import '../styles/global.css'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      const storedTheme = localStorage.getItem('theme')
+      const storedTheme = "dark" //localStorage.getItem('theme')
       if (storedTheme === 'light' || storedTheme === 'dark') {
         document.documentElement.dataset.theme = storedTheme
       }
