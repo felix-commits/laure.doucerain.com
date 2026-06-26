@@ -9,7 +9,7 @@ const { photos } = Astro.props as Props
 ---
 
 <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+  <div class="grid grid-cols-1 gap-2 min-[1026px]:grid-cols-2">
     {
       photos.map(photo => (
         <div class="photo relative overflow-hidden border rounded-md theme-surface-muted theme-border" data-id={photo.id}>
@@ -19,7 +19,7 @@ const { photos } = Astro.props as Props
               alt={photo.data.comment || photo.data.id}
               width={400}
               height={300}
-              class="w-full h-56 object-contain"
+              class="w-full h-56 object-cover"
               quality="low"
               format="webp"
             />
