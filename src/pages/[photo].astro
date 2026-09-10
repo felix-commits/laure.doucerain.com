@@ -105,8 +105,8 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
           </h1>
           {
             photo.data.comment && (
-              <p class="text-xs text-[var(--color-text-secondary)] italic pt-1 leading-relaxed">
-                &ldquo;{photo.data.comment}&rdquo;
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                {photo.data.comment}
               </p>
             )
           }
@@ -125,12 +125,6 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
             <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
           </dl>
         </div>
-      </div>
-
-      <!-- Footer Info -->
-      <div class="pt-6 mt-6 border-t border-[var(--color-border)] flex items-center justify-between text-[11px] font-mono text-[var(--color-text-muted)]">
-        <span>fonds madouce</span>
-        <span>fiac-éditions</span>
       </div>
     </aside>
   </div>
