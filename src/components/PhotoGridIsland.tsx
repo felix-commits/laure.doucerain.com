@@ -183,65 +183,68 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
 
   return (
     <aside className="w-full h-full">
-      {/* Mobile Modal Drawer (unfolded via hamburger button in header) */}
-      {isOpenMobile && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 bg-[var(--color-bg)] flex flex-col animate-in fade-in duration-200"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filtres et recherche"
-        >
-          {/* Mobile Header Bar with Close Button */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] select-none">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
-                Indexation
-              </span>
-              <span className="text-xs font-mono text-[var(--color-text-secondary)]">
-                ({activeCount}/{totalPhotos})
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsOpenMobile(false)}
-              className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono lowercase rounded border border-[var(--color-border)] hover:border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] text-[var(--color-text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-focus-ring)]"
-              aria-label="Fermer les filtres"
-              title="Fermer"
+      {/* Mobile Modal Drawer (slides down on open, slides back up on close) */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 bg-[var(--color-bg)] flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          isOpenMobile
+            ? 'translate-y-0 pointer-events-auto'
+            : '-translate-y-full pointer-events-none'
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!isOpenMobile}
+        aria-label="Filtres et recherche"
+      >
+        {/* Mobile Header Bar with Close Button */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] select-none shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
+              Indexation
+            </span>
+            <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+              ({activeCount}/{totalPhotos})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpenMobile(false)}
+            className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono lowercase rounded border border-[var(--color-border)] hover:border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] text-[var(--color-text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-focus-ring)]"
+            aria-label="Fermer les filtres"
+            title="Fermer"
+          >
+            <svg
+              className="w-3.5 h-3.5"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-              <svg
-                className="w-3.5 h-3.5"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-              <span>fermer</span>
-            </button>
-          </div>
-
-          {/* Mobile Drawer Scrollable Body */}
-          <div className="flex-1 overflow-y-auto p-4 bg-[var(--color-surface)]">
-            <Filters filters={filters} setFilters={setFilters} labels={enumLabels} />
-          </div>
-
-          {/* Mobile Drawer Footer with Results CTA */}
-          <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface)]">
-            <button
-              type="button"
-              onClick={() => setIsOpenMobile(false)}
-              className="w-full py-2.5 px-4 bg-[var(--color-text-primary)] text-[var(--color-bg)] text-xs font-mono uppercase tracking-wider font-semibold rounded hover:opacity-90 transition-opacity cursor-pointer text-center"
-            >
-              Afficher {activeCount} photo{activeCount > 1 ? 's' : ''}
-            </button>
-          </div>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>fermer</span>
+          </button>
         </div>
-      )}
+
+        {/* Mobile Drawer Scrollable Body */}
+        <div className="flex-1 overflow-y-auto p-4 bg-[var(--color-surface)]">
+          <Filters filters={filters} setFilters={setFilters} labels={enumLabels} />
+        </div>
+
+        {/* Mobile Drawer Footer with Results CTA */}
+        <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsOpenMobile(false)}
+            className="w-full py-2.5 px-4 bg-[var(--color-text-primary)] text-[var(--color-bg)] text-xs font-mono uppercase tracking-wider font-semibold rounded hover:opacity-90 transition-opacity cursor-pointer text-center"
+          >
+            Afficher {activeCount} photo{activeCount > 1 ? 's' : ''}
+          </button>
+        </div>
+      </div>
 
       {/* Desktop Sticky Sidebar */}
       <div className="hidden lg:flex w-full h-full flex-col p-4 bg-[var(--color-surface)] overflow-y-auto border-l border-[var(--color-border)]">

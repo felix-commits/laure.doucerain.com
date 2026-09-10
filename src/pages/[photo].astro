@@ -116,18 +116,13 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
         </div>
 
         <!-- Facets Definition List -->
-        <div class="space-y-1">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-[var(--color-text-muted)] mb-2">
-            Caractéristiques
-          </div>
-          <dl class="flex flex-col">
-            <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
-            <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
-            <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
-            <ChipExtensive name="Technique" data={photo.data.techniques} labels={enumLabels.techniques} />
-            <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
-          </dl>
-        </div>
+        <dl class="flex flex-col">
+          <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
+          <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
+          <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
+          <ChipExtensive name="Technique" data={photo.data.techniques} labels={enumLabels.techniques} />
+          <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
+        </dl>
       </div>
     </aside>
   </div>
