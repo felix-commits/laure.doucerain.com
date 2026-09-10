@@ -1,65 +1,75 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { Image } from 'astro:assets'
+import { Image, inferRemoteSize } from 'astro:assets'
 
 interface Props {
   photos: CollectionEntry<'photos'>[]
 }
 
 const { photos } = Astro.props as Props
+
+const photosWithSizes = await Promise.all(
+  photos.map(async photo => {
+    const imagePath = photo.data.image
+      ? photo.data.image.split('/api/files/photos/')[1]
+      : ''
+
+    const imageUrl = imagePath
+      ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}`
+      : ''
+
+    let imageSize = null
+
+    if (imageUrl) {
+      try {
+        imageSize = await inferRemoteSize(imageUrl)
+      } catch (error) {
+        console.error(`Could not infer image size: ${imageUrl}`, error)
+      }
+    }
+
+    return {
+      photo,
+      imageUrl,
+      imageSize,
+    }
+  })
+)
 ---
 
 <section class="w-full p-3 sm:p-4">
   <div
     id="photo-grid"
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-3 sm:gap-4"
   >
     {
-      photos.map(photo => {
-        const imagePath = photo.data.image ? photo.data.image.split('/api/files/photos/')[1] : ''
-        const imageUrl = imagePath ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}` : ''
-
-        return (
-          <article
-            class="photo group flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
-            data-id={photo.id}
+      photosWithSizes.map(({ photo, imageUrl, imageSize }) => (
+        <article
+          class="photo group flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
+          data-id={photo.id}
+        >
+          <a
+            href={`/${photo.id}`}
+            class="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden bg-[var(--color-media-bg)] p-2 sm:p-2.5 select-none"
           >
-            <a
-              href={`/${photo.id}`}
-              class="block w-full aspect-[4/3] p-2 sm:p-2.5 flex items-center justify-center bg-[var(--color-media-bg)] relative select-none overflow-hidden"
-            >
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt={photo.data.comment || photo.data.id}
-                  width={900}
-                  height={675}
-                  quality={95}
-                  class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 ease-out"
-                  format="webp"
-                />
-              ) : (
-                <div class="w-full h-full flex items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
-                  pas d'image
-                </div>
-              )}
-            </a>
-            <div class="px-2.5 py-2 flex items-center justify-between border-t border-[var(--color-border)] text-xs font-mono">
-              <a
-                href={`/${photo.id}`}
-                class="text-[var(--color-text-primary)] hover:underline truncate max-w-[65%]"
-              >
-                {photo.data.id || photo.id}
-              </a>
-              {photo.data.periods && (
-                <span class="text-[10px] text-[var(--color-text-muted)] truncate lowercase">
-                  {photo.data.periods}
-                </span>
-              )}
-            </div>
-          </article>
-        )
-      })
+            {imageUrl && imageSize ? (
+              <Image
+                src={imageUrl}
+                alt={photo.data.comment || photo.data.id}
+                width={imageSize.width}
+                height={imageSize.height}
+                quality={95}
+                format="webp"
+                class="block max-w-full max-h-full w-auto h-auto object-contain"
+              />
+            ) : (
+              <div class="flex h-full w-full items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
+                pas d'image
+              </div>
+            )}
+          </a>
+        </article>
+      ))
     }
   </div>
 </section>
@@ -68,8 +78,10 @@ const { photos } = Astro.props as Props
   function shufflePhotoGrid() {
     const grid = document.getElementById('photo-grid')
     if (!grid || !grid.children.length) return
+
     for (let i = grid.children.length; i >= 0; i--) {
       const randIndex = Math.floor(Math.random() * i)
+
       if (grid.children[randIndex]) {
         grid.appendChild(grid.children[randIndex])
       }
