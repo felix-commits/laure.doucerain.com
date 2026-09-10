@@ -11,7 +11,6 @@ interface Props {
 const {
   title = 'Madouce',
   description = 'Madouce — Fonds et archives photographiques, fiac-éditions',
-  activePage = 'gallery',
 } = Astro.props
 ---
 
@@ -44,25 +43,6 @@ const {
           fiac-éditions
         </span>
       </div>
-
-      <!-- Center: Subtitle / Context -->
-      <div class="hidden md:flex items-center text-[var(--color-text-muted)] text-xs font-mono">
-        <span>fonds photographique &mdash; 1980&ndash;2010</span>
-      </div>
-
-      <!-- Right: Navigation / Meta -->
-      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-[13px]">
-        <a
-          href="/"
-          class={`swiss-link lowercase ${activePage === 'gallery' ? 'swiss-link-active text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'}`}
-        >
-          galerie
-        </a>
-        <span class="text-[var(--color-border-strong)] select-none">|</span>
-        <span class="text-[var(--color-text-muted)] font-mono text-[11px]">
-          arch.
-        </span>
-      </nav>
     </header>
 
     <!-- Page Content -->
