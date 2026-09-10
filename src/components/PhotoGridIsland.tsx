@@ -147,7 +147,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
   return (
     <aside className="w-full h-full flex flex-col">
       {/* Mobile Toggle Bar */}
-      <div className="lg:hidden flex items-center justify-between p-3 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div className="lg:hidden flex items-center justify-between p-3 border-b border-[var(--color-border)]">
         <button
           type="button"
           onClick={() => setIsOpenMobile(prev => !prev)}
@@ -162,7 +162,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
 
       {/* Desktop & Mobile Accordion Content */}
       <div
-        className={`w-full flex-1 flex-col p-4 bg-[var(--color-surface)] overflow-y-auto border-l border-[var(--color-border)] ${
+        className={`w-full flex-1 flex-col p-4 overflow-y-auto border-l border-[var(--color-border)] ${
           isOpenMobile ? 'flex' : 'hidden lg:flex'
         }`}
       >

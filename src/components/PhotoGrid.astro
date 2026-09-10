@@ -1,40 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { Image, inferRemoteSize } from 'astro:assets'
+import { Image } from 'astro:assets'
 
 interface Props {
   photos: CollectionEntry<'photos'>[]
 }
 
 const { photos } = Astro.props as Props
-
-const photosWithSizes = await Promise.all(
-  photos.map(async photo => {
-    const imagePath = photo.data.image
-      ? photo.data.image.split('/api/files/photos/')[1]
-      : ''
-
-    const imageUrl = imagePath
-      ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}`
-      : ''
-
-    let imageSize = null
-
-    if (imageUrl) {
-      try {
-        imageSize = await inferRemoteSize(imageUrl)
-      } catch (error) {
-        console.error(`Could not infer image size: ${imageUrl}`, error)
-      }
-    }
-
-    return {
-      photo,
-      imageUrl,
-      imageSize,
-    }
-  })
-)
 ---
 
 <section class="w-full p-3 sm:p-4">
@@ -43,33 +15,42 @@ const photosWithSizes = await Promise.all(
     class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-3 sm:gap-4"
   >
     {
-      photosWithSizes.map(({ photo, imageUrl, imageSize }) => (
-        <article
-          class="photo group flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
-          data-id={photo.id}
-        >
-          <a
-            href={`/${photo.id}`}
-            class="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden bg-[var(--color-media-bg)] p-2 sm:p-2.5 select-none"
+      photos.map(photo => {
+        const imagePath = photo.data.image
+          ? photo.data.image.split('/api/files/photos/')[1]
+          : ''
+
+        const imageUrl = imagePath
+          ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}`
+          : ''
+
+        return (
+          <article
+            class="photo group flex flex-col hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
+            data-id={photo.id}
           >
-            {imageUrl && imageSize ? (
-              <Image
-                src={imageUrl}
-                alt={photo.data.comment || photo.data.id}
-                width={imageSize.width}
-                height={imageSize.height}
-                quality={95}
-                format="webp"
-                class="block max-w-full max-h-full w-auto h-auto object-contain"
-              />
-            ) : (
-              <div class="flex h-full w-full items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
-                pas d'image
-              </div>
-            )}
-          </a>
-        </article>
-      ))
+            <a
+              href={`/${photo.id}`}
+              class="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden p-2 sm:p-2.5 select-none"
+            >
+              {imageUrl ? (
+                <Image
+                  src={imageUrl}
+                  alt={photo.data.id}
+                  inferSize
+                  quality={95}
+                  format="webp"
+                  class="block max-w-full max-h-full w-auto h-auto object-contain"
+                />
+              ) : (
+                <div class="flex h-full w-full items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
+                  pas d'image
+                </div>
+              )}
+            </a>
+          </article>
+        )
+      })
     }
   </div>
 </section>
