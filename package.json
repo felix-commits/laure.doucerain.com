@@ -9,21 +9,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.12",
-    "@astrojs/react": "^4.4.2",
-    "@lucide/astro": "^0.562.0",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^5.16.6",
-    "astro-loader-pocketbase": "^2.10.1",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "@astrojs/cloudflare": "^14.3.1",
+    "@astrojs/react": "^6.0.5",
+    "@lucide/astro": "^1.44.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.3.2",
+    "astro-loader-pocketbase": "^4.0.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
   },
   "packageManager": "pnpm@10.26.1+sha512.664074abc367d2c9324fdc18037097ce0a8f126034160f709928e9e9f95d98714347044e5c3164d65bd5da6c59c6be362b107546292a8eecb7999196e5ce58fa",
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "sharp": "^0.34.5",
-    "tailwindcss": "^4.1.18",
-    "wrangler": "^4.56.0"
+    "@tailwindcss/vite": "^4.3.3",
+    "sharp": "^0.35.4",
+    "tailwindcss": "^4.3.3",
+    "wrangler": "^4.131.0"
   }
 }
