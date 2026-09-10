@@ -9,9 +9,11 @@ interface Props {
 }
 
 const {
-  title = 'Madouce',
-  description = 'Madouce — Fonds et archives photographiques, fiac-éditions',
+  title = 'Doucerain',
+  description = 'Madouce Doucerain — Fonds et archives photographiques',
 } = Astro.props
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerain.com')
 ---
 
 <!doctype html>
@@ -19,9 +21,18 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title === 'Madouce' ? 'Madouce — Fiac Éditions' : `${title} — Madouce`}</title>
+    <title>{title === 'Doucerain' || title === 'Madouce' ? 'Madouce Doucerain' : `${title} — Madouce Doucerain`}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title === 'Doucerain' || title === 'Madouce' ? 'Madouce Doucerain' : `${title} — Madouce Doucerain`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Madouce Doucerain" />
+
     <script is:inline>
       const storedTheme = 'dark'
       if (storedTheme === 'light' || storedTheme === 'dark') {
@@ -40,7 +51,7 @@ const {
         </a>
         <span class="text-[var(--color-text-muted)] hidden sm:inline text-xs font-mono">/</span>
         <span class="text-[var(--color-text-secondary)] text-xs hidden sm:inline tracking-tight font-normal">
-          
+          doucerain
         </span>
       </div>
     </header>

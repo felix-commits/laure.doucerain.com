@@ -1,5 +1,5 @@
 {
-  "name": "madouce.fiac-editions.fr",
+  "name": "doucerain.com",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -7,10 +7,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "wrangler pages deploy dist"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.1",
     "@astrojs/react": "^6.0.5",
     "@lucide/astro": "^1.44.0",
     "@types/react": "^19.3.0",
