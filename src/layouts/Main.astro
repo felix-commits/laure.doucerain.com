@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions'
+import ThemeToggle from '../components/ThemeToggle.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -9,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'Doucerain',
-  description = 'Madouce Doucerain — Fonds et archives photographiques',
+  title = 'Laure Doucerain',
+  description = 'Œuvres sur papier',
 } = Astro.props
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerain.com')
@@ -29,15 +30,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerai
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title === 'Doucerain' || title === 'Madouce' ? 'Madouce Doucerain' : `${title} — Madouce Doucerain`} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Madouce Doucerain" />
+    <meta property="og:site_name" content={title} />
 
     <script is:inline>
-      const storedTheme = 'dark'
-      if (storedTheme === 'light' || storedTheme === 'dark') {
-        document.documentElement.dataset.theme = storedTheme
+      const getTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme')
+        }
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          return 'light'
+        }
+        return 'dark'
       }
+      document.documentElement.dataset.theme = getTheme()
     </script>
     <ClientRouter />
   </head>
@@ -47,12 +54,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerai
       <!-- Left: Logo / Brand -->
       <div class="flex items-center gap-3">
         <a href="/" class="font-bold tracking-tight hover:opacity-75 transition-opacity">
-          madouce
+          Laure Doucerain
         </a>
         <span class="text-[var(--color-text-muted)] hidden sm:inline text-xs font-mono">/</span>
         <span class="text-[var(--color-text-secondary)] text-xs hidden sm:inline tracking-tight font-normal">
-          doucerain
+          Œuvres sur papier
         </span>
+      </div>
+
+      <!-- Right: Theme Switcher -->
+      <div class="flex items-center gap-2">
+        <ThemeToggle />
       </div>
     </header>
 

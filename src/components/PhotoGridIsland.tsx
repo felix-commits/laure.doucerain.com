@@ -44,8 +44,47 @@ export const enumLabels = {
   },
 }
 
+const FACET_KEYS = ['periods', 'locations', 'subjects', 'techniques', 'formats'] as const
+
+function getInitialFilters(): ActiveFilters {
+  if (typeof window === 'undefined') return {}
+
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const urlFilters: ActiveFilters = {}
+    let hasUrlFilters = false
+
+    const q = params.get('q')
+    if (q) {
+      urlFilters.q = q
+      hasUrlFilters = true
+    }
+
+    for (const key of FACET_KEYS) {
+      const val = params.get(key)
+      if (val) {
+        urlFilters[key] = val.split(',').filter(Boolean)
+        hasUrlFilters = true
+      }
+    }
+
+    if (hasUrlFilters) {
+      return urlFilters
+    }
+
+    const saved = sessionStorage.getItem('photo_grid_filters')
+    if (saved) {
+      return JSON.parse(saved)
+    }
+  } catch (e) {
+    console.error('Error loading initial filters:', e)
+  }
+
+  return {}
+}
+
 export default function PhotoGridIsland({ index, photosById }: Props) {
-  const [filters, setFilters] = useState<ActiveFilters>({})
+  const [filters, setFilters] = useState<ActiveFilters>(getInitialFilters)
   const [isOpenMobile, setIsOpenMobile] = useState(false)
 
   const photosByIdMap = useMemo(() => new Map(Object.entries(photosById)), [photosById])
@@ -55,6 +94,42 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
   const filteredIds = useMemo(() => {
     return applyFilters(index, photosByIdMap, filters)
   }, [index, photosByIdMap, filters])
+
+  // Save filters to sessionStorage and sync URL query parameters
+  useEffect(() => {
+    try {
+      const hasAnyFilter = Boolean(
+        filters.q ||
+        filters.periods?.length ||
+        filters.locations?.length ||
+        filters.subjects?.length ||
+        filters.techniques?.length ||
+        filters.formats?.length
+      )
+
+      if (hasAnyFilter) {
+        sessionStorage.setItem('photo_grid_filters', JSON.stringify(filters))
+
+        const params = new URLSearchParams()
+        if (filters.q) params.set('q', filters.q)
+        for (const key of FACET_KEYS) {
+          if (filters[key]?.length) {
+            params.set(key, filters[key]!.join(','))
+          }
+        }
+        const queryString = params.toString()
+        const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname
+        window.history.replaceState(null, '', newUrl)
+      } else {
+        sessionStorage.removeItem('photo_grid_filters')
+        if (window.location.search) {
+          window.history.replaceState(null, '', window.location.pathname)
+        }
+      }
+    } catch (e) {
+      console.error('Error persisting filters:', e)
+    }
+  }, [filters])
 
   useEffect(() => {
     const visible = new Set(filteredIds.map(String))
