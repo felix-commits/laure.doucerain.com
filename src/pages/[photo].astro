@@ -33,11 +33,11 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
 
 <Main title={photo.data.id || photo.id} activePage="gallery">
   <!-- Sub-header Navigation Bar -->
-  <div class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none">
+  <div
+    class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none"
+  >
     <div class="flex items-center gap-2">
-      <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-1">
-        &larr; retour
-      </a>
+      <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-1"> &larr; retour </a>
       <span class="text-[var(--color-text-muted)]">/</span>
       <span class="text-[var(--color-text-muted)] truncate max-w-[160px] sm:max-w-none">
         {photo.data.id || photo.id}
@@ -48,7 +48,10 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
     <div class="flex items-center gap-3">
       {
         prevPhoto ? (
-          <a href={`/${prevPhoto.id}`} class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline">
+          <a
+            href={`/${prevPhoto.id}`}
+            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+          >
             &larr; précédente
           </a>
         ) : (
@@ -58,7 +61,10 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
       <span class="text-[var(--color-border)]">|</span>
       {
         nextPhoto ? (
-          <a href={`/${nextPhoto.id}`} class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline">
+          <a
+            href={`/${nextPhoto.id}`}
+            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+          >
             suivante &rarr;
           </a>
         ) : (
@@ -71,7 +77,9 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
   <!-- Main Split Layout -->
   <div class="flex flex-col lg:flex-row flex-1 min-h-[calc(100vh-var(--header-height)-37px)]">
     <!-- Photo Main Display Container -->
-    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[var(--color-media-bg)] overflow-hidden min-h-[50vh] lg:min-h-0">
+    <div
+      class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[var(--color-media-bg)] overflow-hidden min-h-[50vh] lg:min-h-0"
+    >
       {
         imageUrl ? (
           <div class="relative max-w-full max-h-[75vh] flex items-center justify-center shadow-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
@@ -85,29 +93,24 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
             />
           </div>
         ) : (
-          <div class="text-xs font-mono text-[var(--color-text-muted)]">
-            Aucun aperçu disponible
-          </div>
+          <div class="text-xs font-mono text-[var(--color-text-muted)]">Aucun aperçu disponible</div>
         )
       }
     </div>
 
     <!-- Metadata Sidebar / Panel -->
-    <aside class="w-full lg:w-96 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
+    <aside
+      class="w-full lg:w-96 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto"
+    >
       <div class="space-y-6">
         <!-- Photo Header / ID -->
         <div class="space-y-1.5 pb-4 border-b border-[var(--color-border)]">
-          <div class="text-[11px] font-mono uppercase tracking-widest text-[var(--color-text-muted)]">
-            Référence
-          </div>
           <h1 class="text-lg font-bold tracking-tight text-[var(--color-text-primary)]">
             {photo.data.id || photo.id}
           </h1>
           {
             photo.data.comment && (
-              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                {photo.data.comment}
-              </p>
+              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{photo.data.comment}</p>
             )
           }
         </div>
