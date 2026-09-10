@@ -196,7 +196,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
         aria-label="Filtres et recherche"
       >
         {/* Mobile Header Bar with Close Button */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] select-none shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-bg)] select-none shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
               Indexation
@@ -208,7 +208,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
           <button
             type="button"
             onClick={() => setIsOpenMobile(false)}
-            className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono lowercase rounded border border-[var(--color-border)] hover:border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] text-[var(--color-text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-focus-ring)]"
+            className="flex items-center gap-1 text-xs font-mono lowercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline hover:font-bold cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-none"
             aria-label="Fermer les filtres"
             title="Fermer"
           >
@@ -230,24 +230,24 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
         </div>
 
         {/* Mobile Drawer Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-4 bg-[var(--color-surface)]">
+        <div className="flex-1 overflow-y-auto p-4 bg-[var(--color-bg)]">
           <Filters filters={filters} setFilters={setFilters} labels={enumLabels} />
         </div>
 
         {/* Mobile Drawer Footer with Results CTA */}
-        <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] shrink-0">
+        <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-bg)] shrink-0 flex items-center justify-between">
           <button
             type="button"
             onClick={() => setIsOpenMobile(false)}
-            className="w-full py-2.5 px-4 bg-[var(--color-text-primary)] text-[var(--color-bg)] text-xs font-mono uppercase tracking-wider font-semibold rounded hover:opacity-90 transition-opacity cursor-pointer text-center"
+            className="text-xs font-mono lowercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline hover:font-bold cursor-pointer bg-transparent border-0 p-0"
           >
-            Afficher {activeCount} photo{activeCount > 1 ? 's' : ''}
+            afficher {activeCount} photo{activeCount > 1 ? 's' : ''} &rarr;
           </button>
         </div>
       </div>
 
       {/* Desktop Sticky Sidebar */}
-      <div className="hidden lg:flex w-full h-full flex-col p-4 bg-[var(--color-surface)] overflow-y-auto border-l border-[var(--color-border)]">
+      <div className="hidden lg:flex w-full h-full flex-col p-4 bg-[var(--color-bg)] overflow-y-auto border-l border-[var(--color-border)]">
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--color-border)]">
           <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
             Indexation

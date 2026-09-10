@@ -55,7 +55,7 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
         <input
           type="search"
           placeholder="recherche par mot-clé..."
-          className="w-full bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-placeholder)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-text-primary)] focus:outline-none rounded px-3 py-2 text-xs font-mono transition-colors"
+          className="w-full bg-transparent text-[var(--color-text-primary)] placeholder-[var(--color-text-placeholder)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-text-primary)] focus:outline-none rounded px-3 py-2 text-xs font-mono transition-colors"
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
@@ -116,7 +116,7 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
             {totalActiveFilters} filtre{totalActiveFilters > 1 ? 's' : ''} actif{totalActiveFilters > 1 ? 's' : ''}
           </span>
           <button
-            className="text-xs font-mono lowercase underline hover:opacity-75 transition-opacity text-[var(--color-text-primary)] cursor-pointer"
+            className="text-xs font-mono lowercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline hover:font-bold cursor-pointer bg-transparent border-0 p-0"
             onClick={clearAll}
           >
             réinitialiser
