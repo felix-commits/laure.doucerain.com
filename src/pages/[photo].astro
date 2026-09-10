@@ -6,55 +6,132 @@ import Main from '../layouts/Main.astro'
 import { enumLabels } from '../components/PhotoGridIsland'
 import ChipExclusive from '../components/ChipExclusive.astro'
 import ChipExtensive from '../components/ChipExtensive.astro'
-import { ArrowLeft } from '@lucide/astro'
 
 export async function getStaticPaths() {
   const posts = await getCollection('photos')
-  return posts.map(photo => ({
+  return posts.map((photo, index) => ({
     params: { photo: photo.id },
-    props: { photo },
+    props: {
+      photo,
+      prevPhoto: posts[index - 1] || null,
+      nextPhoto: posts[index + 1] || null,
+    },
   }))
 }
 
 interface Props {
   photo: CollectionEntry<'photos'>
+  prevPhoto?: CollectionEntry<'photos'> | null
+  nextPhoto?: CollectionEntry<'photos'> | null
 }
 
-const { photo } = Astro.props as Props
+const { photo, prevPhoto, nextPhoto } = Astro.props as Props
+const imagePath = photo.data.image ? photo.data.image.split('/api/files/photos/')[1] : ''
+const imageUrl = imagePath ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}` : ''
+const photoTitle = photo.data.comment || photo.data.id || photo.id
 ---
 
-<Main>
-  <div class="absolute top-4 left-4 z-10">
-    <a
-      href="/"
-      class="inline-flex items-center px-3 py-2 border rounded-lg text-sm font-medium theme-button-secondary theme-elevated theme-focus-ring"
-    >
-      <ArrowLeft class="w-4 h-4 mr-2" />
-      Retour à la galerie
-    </a>
-  </div>
-  <div class="flex flex-1 flex-col md:flex-row h-screen">
-    <div class="flex flex-1 h-full items-center justify-center overflow-hidden app-theme-bg">
-      <Image
-        src={`${import.meta.env.R2_URL}/${photo.data.collectionId}/${photo.data.image?.split('/api/files/photos/')[1]}`}
-        alt={photo.data.comment || photo.data.id}
-        class="w-full h-full object-contain"
-        inferSize={true}
-        quality="high"
-        format="webp"
-      />
+<Main title={photo.data.id || photo.id} activePage="gallery">
+  <!-- Sub-header Navigation Bar -->
+  <div class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none">
+    <div class="flex items-center gap-2">
+      <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-1">
+        &larr; retour
+      </a>
+      <span class="text-[var(--color-text-muted)]">/</span>
+      <span class="text-[var(--color-text-muted)] truncate max-w-[160px] sm:max-w-none">
+        {photo.data.id || photo.id}
+      </span>
     </div>
 
-    <div class="flex justify-center w-full md:w-80 h-1/3 md:h-full">
-      <div class="flex flex-1 overflow-y-auto border rounded-xl p-4 my-4 mx-4 md:mx-0 md:mr-4 theme-surface theme-elevated">
-        <dl class="-my-3 divide-y text-xs md:text-sm w-full theme-divider">
-          <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
-          <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
-          <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
-          <ChipExtensive name="Technique" data={photo.data.techniques} labels={enumLabels.techniques} />
-          <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
-        </dl>
-      </div>
+    <!-- Prev / Next navigation -->
+    <div class="flex items-center gap-3">
+      {
+        prevPhoto ? (
+          <a href={`/${prevPhoto.id}`} class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline">
+            &larr; précédente
+          </a>
+        ) : (
+          <span class="text-[var(--color-text-disabled)] cursor-not-allowed">&larr; précédente</span>
+        )
+      }
+      <span class="text-[var(--color-border)]">|</span>
+      {
+        nextPhoto ? (
+          <a href={`/${nextPhoto.id}`} class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline">
+            suivante &rarr;
+          </a>
+        ) : (
+          <span class="text-[var(--color-text-disabled)] cursor-not-allowed">suivante &rarr;</span>
+        )
+      }
     </div>
+  </div>
+
+  <!-- Main Split Layout -->
+  <div class="flex flex-col lg:flex-row flex-1 min-h-[calc(100vh-var(--header-height)-37px)]">
+    <!-- Photo Main Display Container -->
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[var(--color-media-bg)] overflow-hidden min-h-[50vh] lg:min-h-0">
+      {
+        imageUrl ? (
+          <div class="relative max-w-full max-h-[75vh] flex items-center justify-center shadow-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
+            <Image
+              src={imageUrl}
+              alt={photoTitle}
+              class="max-h-[75vh] w-auto max-w-full object-contain"
+              inferSize={true}
+              quality="high"
+              format="webp"
+            />
+          </div>
+        ) : (
+          <div class="text-xs font-mono text-[var(--color-text-muted)]">
+            Aucun aperçu disponible
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Metadata Sidebar / Panel -->
+    <aside class="w-full lg:w-96 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-6">
+        <!-- Photo Header / ID -->
+        <div class="space-y-1.5 pb-4 border-b border-[var(--color-border)]">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-[var(--color-text-muted)]">
+            Référence
+          </div>
+          <h1 class="text-lg font-bold tracking-tight text-[var(--color-text-primary)]">
+            {photo.data.id || photo.id}
+          </h1>
+          {
+            photo.data.comment && (
+              <p class="text-xs text-[var(--color-text-secondary)] italic pt-1 leading-relaxed">
+                &ldquo;{photo.data.comment}&rdquo;
+              </p>
+            )
+          }
+        </div>
+
+        <!-- Facets Definition List -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-[var(--color-text-muted)] mb-2">
+            Caractéristiques
+          </div>
+          <dl class="flex flex-col">
+            <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
+            <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />
+            <ChipExtensive name="Sujet" data={photo.data.subjects} labels={enumLabels.subjects} />
+            <ChipExtensive name="Technique" data={photo.data.techniques} labels={enumLabels.techniques} />
+            <ChipExclusive name="Format" data={photo.data.formats} labels={enumLabels.formats} />
+          </dl>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="pt-6 mt-6 border-t border-[var(--color-border)] flex items-center justify-between text-[11px] font-mono text-[var(--color-text-muted)]">
+        <span>fonds madouce</span>
+        <span>fiac-éditions</span>
+      </div>
+    </aside>
   </div>
 </Main>

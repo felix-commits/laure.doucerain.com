@@ -37,50 +37,92 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
     setFilters({})
   }, [setFilters])
 
-  return (
-    <div className="space-y-4 grid md:flex-col">
-      <Facet
-        name="Période"
-        facetKey="periods"
-        labels={labels.periods}
-        active={filters.periods}
-        onChange={updateFacet}
-      />
-      <Facet
-        name="Lieu"
-        facetKey="locations"
-        labels={labels.locations}
-        active={filters.locations}
-        onChange={updateFacet}
-      />
-      <Facet
-        name="Sujet"
-        facetKey="subjects"
-        labels={labels.subjects}
-        active={filters.subjects}
-        onChange={updateFacet}
-      />
-      <Facet
-        name="Technique"
-        facetKey="techniques"
-        labels={labels.techniques}
-        active={filters.techniques}
-        onChange={updateFacet}
-      />
-      <Facet name="Format" facetKey="formats" labels={labels.formats} active={filters.formats} onChange={updateFacet} />
+  const totalActiveFilters = React.useMemo(() => {
+    let count = 0
+    if (filters.periods?.length) count += filters.periods.length
+    if (filters.locations?.length) count += filters.locations.length
+    if (filters.subjects?.length) count += filters.subjects.length
+    if (filters.techniques?.length) count += filters.techniques.length
+    if (filters.formats?.length) count += filters.formats.length
+    if (filters.q) count += 1
+    return count
+  }, [filters])
 
-      <div className="my-2 flex flex-col gap-2">
+  return (
+    <div className="flex flex-col h-full w-full gap-5">
+      {/* Search Input */}
+      <div className="relative">
         <input
           type="search"
-          placeholder="Rechercher dans les commentaires..."
-          className="w-full font-mono text-sm rounded-lg border px-3 py-2 theme-control theme-focus-ring"
+          placeholder="recherche par mot-clé..."
+          className="w-full bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-placeholder)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-text-primary)] focus:outline-none rounded px-3 py-2 text-xs font-mono transition-colors"
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
-        <button className="font-mono text-xs rounded-lg px-3 py-2 theme-button-secondary theme-focus-ring" onClick={clearAll}>
-          Réinitialiser
-        </button>
+        {filters.q && (
+          <button
+            onClick={() => updateQuery('')}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+            title="Effacer la recherche"
+          >
+            &times;
+          </button>
+        )}
       </div>
+
+      {/* Filter Facets */}
+      <div className="flex flex-col gap-4 overflow-y-auto pr-1">
+        <Facet
+          name="Période"
+          facetKey="periods"
+          labels={labels.periods}
+          active={filters.periods}
+          onChange={updateFacet}
+        />
+        <Facet
+          name="Lieu"
+          facetKey="locations"
+          labels={labels.locations}
+          active={filters.locations}
+          onChange={updateFacet}
+        />
+        <Facet
+          name="Sujet"
+          facetKey="subjects"
+          labels={labels.subjects}
+          active={filters.subjects}
+          onChange={updateFacet}
+        />
+        <Facet
+          name="Technique"
+          facetKey="techniques"
+          labels={labels.techniques}
+          active={filters.techniques}
+          onChange={updateFacet}
+        />
+        <Facet
+          name="Format"
+          facetKey="formats"
+          labels={labels.formats}
+          active={filters.formats}
+          onChange={updateFacet}
+        />
+      </div>
+
+      {/* Action footer */}
+      {totalActiveFilters > 0 && (
+        <div className="pt-2 border-t border-[var(--color-border)] flex items-center justify-between mt-auto">
+          <span className="text-[11px] font-mono text-[var(--color-text-muted)]">
+            {totalActiveFilters} filtre{totalActiveFilters > 1 ? 's' : ''} actif{totalActiveFilters > 1 ? 's' : ''}
+          </span>
+          <button
+            className="text-xs font-mono lowercase underline hover:opacity-75 transition-opacity text-[var(--color-text-primary)] cursor-pointer"
+            onClick={clearAll}
+          >
+            réinitialiser
+          </button>
+        </div>
+      )}
     </div>
   )
 }

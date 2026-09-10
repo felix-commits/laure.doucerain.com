@@ -1,21 +1,73 @@
 ---
 import { ClientRouter } from 'astro:transitions'
 import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  activePage?: string
+}
+
+const {
+  title = 'Madouce',
+  description = 'Madouce — Fonds et archives photographiques, fiac-éditions',
+  activePage = 'gallery',
+} = Astro.props
 ---
 
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title === 'Madouce' ? 'Madouce — Fiac Éditions' : `${title} — Madouce`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <script is:inline>
-      const storedTheme = "dark" //localStorage.getItem('theme')
+      const storedTheme = 'dark'
       if (storedTheme === 'light' || storedTheme === 'dark') {
         document.documentElement.dataset.theme = storedTheme
       }
     </script>
     <ClientRouter />
   </head>
-  <body class="app-theme-bg">
-    <slot />
+  <body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text-primary)] font-sans antialiased flex flex-col selection:bg-[var(--color-text-primary)] selection:text-[var(--color-bg)]">
+    <!-- Top Swiss-style Menu Bar -->
+    <header class="sticky top-0 z-40 w-full h-[var(--header-height)] border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between text-[13px] sm:text-[14px] leading-none select-none">
+      <!-- Left: Logo / Brand -->
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-bold tracking-tight hover:opacity-75 transition-opacity">
+          madouce
+        </a>
+        <span class="text-[var(--color-text-muted)] hidden sm:inline text-xs font-mono">/</span>
+        <span class="text-[var(--color-text-secondary)] text-xs hidden sm:inline tracking-tight font-normal">
+          fiac-éditions
+        </span>
+      </div>
+
+      <!-- Center: Subtitle / Context -->
+      <div class="hidden md:flex items-center text-[var(--color-text-muted)] text-xs font-mono">
+        <span>fonds photographique &mdash; 1980&ndash;2010</span>
+      </div>
+
+      <!-- Right: Navigation / Meta -->
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-[13px]">
+        <a
+          href="/"
+          class={`swiss-link lowercase ${activePage === 'gallery' ? 'swiss-link-active text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'}`}
+        >
+          galerie
+        </a>
+        <span class="text-[var(--color-border-strong)] select-none">|</span>
+        <span class="text-[var(--color-text-muted)] font-mono text-[11px]">
+          arch.
+        </span>
+      </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1 flex flex-col w-full relative">
+      <slot />
+    </main>
   </body>
 </html>
