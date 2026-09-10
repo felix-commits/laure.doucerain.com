@@ -12,6 +12,7 @@ interface Props {
 const {
   title = 'Laure Doucerain',
   description = 'Œuvres sur papier',
+  activePage,
 } = Astro.props
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerain.com')
@@ -62,11 +63,48 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://doucerai
         </span>
       </div>
 
-      <!-- Right: Theme Switcher -->
+      <!-- Right: Actions & Theme Switcher -->
       <div class="flex items-center gap-2">
+        {activePage === 'gallery' && (
+          <button
+            type="button"
+            id="mobile-filters-toggle"
+            aria-label="Ouvrir les filtres et recherche"
+            title="Filtres & recherche"
+            class="lg:hidden relative inline-flex items-center justify-center p-1.5 rounded text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-elevated)] border border-[var(--color-border)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-focus-ring)]"
+          >
+            <!-- Hamburger icon (3 lines) -->
+            <svg
+              class="w-3.5 h-3.5"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+        )}
         <ThemeToggle />
       </div>
     </header>
+
+    <script is:inline>
+      function setupMobileFiltersToggle() {
+        const btn = document.getElementById('mobile-filters-toggle')
+        if (!btn) return
+        btn.onclick = () => {
+          window.dispatchEvent(new CustomEvent('toggle-mobile-filters'))
+        }
+      }
+      setupMobileFiltersToggle()
+      document.addEventListener('astro:after-swap', setupMobileFiltersToggle)
+    </script>
 
     <!-- Page Content -->
     <main class="flex-1 flex flex-col w-full relative">
