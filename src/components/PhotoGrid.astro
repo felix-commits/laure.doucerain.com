@@ -12,63 +12,278 @@ const { photos } = Astro.props as Props
 <section class="w-full p-3 sm:p-4">
   <div
     id="photo-grid"
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-3 sm:gap-4"
+    data-photo-grid-viewport
   >
-    {
-      photos.map(photo => {
-        const imagePath = photo.data.image
-          ? photo.data.image.split('/api/files/photos/')[1]
-          : ''
+    <div
+      data-photo-grid-window
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-3 sm:gap-4"
+    >
+      {
+        photos.map(photo => {
+          const imagePath = photo.data.image
+            ? photo.data.image.split('/api/files/photos/')[1]
+            : ''
 
-        const imageUrl = imagePath
-          ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}`
-          : ''
+          const imageUrl = imagePath
+            ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}`
+            : ''
 
-        return (
-          <article
-            class="photo group flex flex-col hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
-            data-id={photo.id}
-          >
-            <a
-              href={`/${photo.id}`}
-              class="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden p-2 sm:p-2.5 select-none"
+          return (
+            <article
+              class="photo group flex flex-col hover:border-[var(--color-text-primary)] transition-colors duration-150 overflow-hidden"
+              data-id={photo.id}
             >
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt={photo.data.id}
-                  inferSize
-                  quality={95}
-                  format="webp"
-                  class="block max-w-full max-h-full w-auto h-auto object-contain"
-                />
-              ) : (
-                <div class="flex h-full w-full items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
-                  pas d'image
-                </div>
-              )}
-            </a>
-          </article>
-        )
-      })
-    }
+              <a
+                href={`/${photo.id}`}
+                class="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden p-2 sm:p-2.5 select-none"
+              >
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={photo.data.id}
+                    inferSize
+                    quality={95}
+                    format="webp"
+                    class="block max-w-full max-h-full w-auto h-auto object-contain"
+                  />
+                ) : (
+                  <div class="flex h-full w-full items-center justify-center text-xs font-mono text-[var(--color-text-muted)]">
+                    pas d'image
+                  </div>
+                )}
+              </a>
+            </article>
+          )
+        })
+      }
+    </div>
   </div>
 </section>
 
 <script is:inline>
-  function shufflePhotoGrid() {
-    const grid = document.getElementById('photo-grid')
-    if (!grid || !grid.children.length) return
+  ;(() => {
+    const FILTER_EVENT = 'photo-grid:filter'
+    const OVERSCAN_ROWS = 2
+    const CONTROLLER_KEY = '__photoGridWindowController'
+    const SCROLL_KEY_PREFIX = 'photo-grid-scroll:'
 
-    for (let i = grid.children.length; i >= 0; i--) {
-      const randIndex = Math.floor(Math.random() * i)
+    if (window[CONTROLLER_KEY]) {
+      window[CONTROLLER_KEY].mount()
+      return
+    }
 
-      if (grid.children[randIndex]) {
-        grid.appendChild(grid.children[randIndex])
+    let activeGrid = null
+
+    function countGridTracks(value) {
+      if (!value || value === 'none') return 1
+
+      let depth = 0
+      let count = 0
+      let inToken = false
+
+      for (const character of value.trim()) {
+        if (character === '(') depth += 1
+        if (character === ')') depth -= 1
+
+        if (/\s/.test(character) && depth === 0) {
+          inToken = false
+        } else if (!inToken) {
+          count += 1
+          inToken = true
+        }
+      }
+
+      return Math.max(1, count)
+    }
+
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i -= 1) {
+        const randomIndex = Math.floor(Math.random() * (i + 1))
+        ;[items[i], items[randomIndex]] = [items[randomIndex], items[i]]
+      }
+      return items
+    }
+
+    function mountPhotoGrid(root, scroller) {
+      const items = Array.from(scroller.children)
+        .filter(element => element instanceof HTMLElement && element.dataset.id)
+        .map(element => ({ id: element.dataset.id, element }))
+
+      scroller.replaceChildren()
+      shuffle(items)
+
+      let visibleItems = items
+      let columns = 1
+      let rowPitch = 1
+      let totalRows = 0
+      let gridTop = 0
+      let lastWindowKey = ''
+      let sizeFrame = 0
+      let scrollFrame = 0
+
+      function scrollStorageKey() {
+        const historyIndex = window.history.state?.index
+        return `${SCROLL_KEY_PREFIX}${typeof historyIndex === 'number' ? historyIndex : 0}`
+      }
+
+      function saveScrollPosition() {
+        try {
+          window.sessionStorage.setItem(scrollStorageKey(), String(window.scrollY))
+        } catch {
+          // Storage can be unavailable in privacy modes.
+        }
+      }
+
+      function readScrollPosition() {
+        try {
+          const saved = Number.parseFloat(window.sessionStorage.getItem(scrollStorageKey()) ?? '')
+          return Number.isFinite(saved) && saved > 0 ? saved : 0
+        } catch {
+          return 0
+        }
+      }
+
+      function getRange() {
+        if (!totalRows) return { startRow: 0, endRow: 0 }
+
+        const pitch = Math.max(rowPitch, 1)
+        const viewTop = window.scrollY - gridTop
+        const viewBottom = viewTop + window.innerHeight
+        const first = Math.min(totalRows - 1, Math.max(0, Math.floor(Math.max(0, viewTop) / pitch)))
+        const last = Math.min(
+          totalRows - 1,
+          Math.max(first, Math.floor(Math.max(0, viewBottom - 1) / pitch))
+        )
+
+        return {
+          startRow: Math.max(0, first - OVERSCAN_ROWS),
+          endRow: Math.min(totalRows, last + OVERSCAN_ROWS + 1),
+        }
+      }
+
+      function reconcileWindow(startRow, endRow) {
+        const firstIndex = startRow * columns
+        const lastIndex = Math.min(visibleItems.length, endRow * columns)
+        const desired = visibleItems.slice(firstIndex, lastIndex).map(item => item.element)
+        const desiredSet = new Set(desired)
+
+        for (const child of Array.from(scroller.children)) {
+          if (!desiredSet.has(child)) child.remove()
+        }
+
+        desired.forEach((element, index) => {
+          const current = scroller.children[index]
+          if (current !== element) scroller.insertBefore(element, current ?? null)
+        })
+      }
+
+      function render(force = false) {
+        const range = getRange()
+        const key = `${range.startRow}:${range.endRow}:${columns}:${rowPitch}:${totalRows}`
+        if (!force && key === lastWindowKey) return
+
+        lastWindowKey = key
+        scroller.style.transform = `translate3d(0, ${range.startRow * rowPitch}px, 0)`
+        reconcileWindow(range.startRow, range.endRow)
+      }
+
+      function measureLayout() {
+        const style = getComputedStyle(scroller)
+        const nextColumns = countGridTracks(style.gridTemplateColumns)
+        const columnGap = Number.parseFloat(style.columnGap) || 0
+        const rowGap = Number.parseFloat(style.rowGap) || 0
+        const cellWidth = Math.max((scroller.clientWidth - columnGap * (nextColumns - 1)) / nextColumns, 1)
+        const rowHeight = cellWidth * (3 / 4)
+
+        columns = nextColumns
+        rowPitch = rowHeight + rowGap
+        totalRows = Math.ceil(visibleItems.length / columns)
+        gridTop = root.getBoundingClientRect().top + window.scrollY
+        root.style.height = `${Math.max(0, totalRows * rowPitch - (totalRows ? rowGap : 0))}px`
+
+        render(true)
+      }
+
+      function scheduleMeasure() {
+        if (sizeFrame) return
+        sizeFrame = window.requestAnimationFrame(() => {
+          sizeFrame = 0
+          measureLayout()
+        })
+      }
+
+      function scheduleRender() {
+        if (scrollFrame) return
+        scrollFrame = window.requestAnimationFrame(() => {
+          scrollFrame = 0
+          render()
+        })
+      }
+
+      function onFilter(event) {
+        if (!(event instanceof CustomEvent) || !Array.isArray(event.detail)) return
+
+        const allowed = new Set(event.detail.map(String))
+        visibleItems = items.filter(item => allowed.has(item.id))
+        measureLayout()
+        scheduleRender()
+      }
+
+      const resizeObserver = new ResizeObserver(scheduleMeasure)
+      resizeObserver.observe(root)
+      window.addEventListener('resize', scheduleMeasure, { passive: true })
+      window.addEventListener('scroll', scheduleRender, { passive: true })
+      window.addEventListener(FILTER_EVENT, onFilter)
+      window.addEventListener('pagehide', saveScrollPosition)
+
+      measureLayout()
+
+      const savedScroll = readScrollPosition()
+      if (savedScroll && Math.abs(window.scrollY - savedScroll) > 1) {
+        window.scrollTo(window.scrollX, savedScroll)
+        render(true)
+      }
+
+      return {
+        root,
+        destroy() {
+          saveScrollPosition()
+          if (sizeFrame) window.cancelAnimationFrame(sizeFrame)
+          if (scrollFrame) window.cancelAnimationFrame(scrollFrame)
+          resizeObserver.disconnect()
+          window.removeEventListener('resize', scheduleMeasure)
+          window.removeEventListener('scroll', scheduleRender)
+          window.removeEventListener(FILTER_EVENT, onFilter)
+          window.removeEventListener('pagehide', saveScrollPosition)
+        },
       }
     }
-  }
 
-  shufflePhotoGrid()
-  document.addEventListener('astro:page-load', shufflePhotoGrid)
+    function mount() {
+      const root = document.getElementById('photo-grid')
+      const scroller = root?.querySelector('[data-photo-grid-window]')
+
+      if (!(root instanceof HTMLElement) || !(scroller instanceof HTMLElement)) {
+        activeGrid?.destroy()
+        activeGrid = null
+        return
+      }
+
+      if (activeGrid?.root === root) return
+
+      activeGrid?.destroy()
+      activeGrid = mountPhotoGrid(root, scroller)
+    }
+
+    function unmount() {
+      activeGrid?.destroy()
+      activeGrid = null
+    }
+
+    const controller = { mount, unmount }
+    window[CONTROLLER_KEY] = controller
+    mount()
+    document.addEventListener('astro:page-load', mount)
+    document.addEventListener('astro:before-swap', unmount)
+  })()
 </script>

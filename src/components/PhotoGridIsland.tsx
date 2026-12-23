@@ -133,14 +133,9 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
   }, [filters])
 
   useEffect(() => {
-    const visible = new Set(filteredIds.map(String))
-    const photos = document.querySelectorAll<HTMLDivElement>('.photo[data-id]')
-
-    photos.forEach(el => {
-      const id = el.dataset.id
-      const isVisible = id && visible.has(id)
-      el.classList.toggle('hidden', !isVisible)
-    })
+    window.dispatchEvent(
+      new CustomEvent<string[]>('photo-grid:filter', { detail: filteredIds.map(String) })
+    )
   }, [filteredIds])
 
   useEffect(() => {
