@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 
 export default defineConfig({
-  site: 'https://doucerain.com',
+  site: 'https://laure.doucerain.com',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
