@@ -73,6 +73,7 @@ const { photos } = Astro.props as Props
     }
 
     let activeGrid = null
+    let shuffledIds = null
 
     function countGridTracks(value) {
       if (!value || value === 'none') return 1
@@ -110,9 +111,22 @@ const { photos } = Astro.props as Props
         .map(element => ({ id: element.dataset.id, element }))
 
       scroller.replaceChildren()
-      shuffle(items)
 
-      let visibleItems = items
+      const itemsById = new Map(items.map(item => [item.id, item]))
+      if (!shuffledIds) {
+        shuffledIds = shuffle(items.map(item => item.id))
+      } else {
+        const knownIds = new Set(shuffledIds)
+        const newIds = items.filter(item => !knownIds.has(item.id)).map(item => item.id)
+        shuffledIds = [...shuffledIds.filter(id => itemsById.has(id)), ...shuffle(newIds)]
+      }
+
+      const orderedItems = shuffledIds.flatMap(id => {
+        const item = itemsById.get(id)
+        return item ? [item] : []
+      })
+
+      let visibleItems = orderedItems
       let columns = 1
       let rowPitch = 1
       let totalRows = 0
@@ -224,7 +238,7 @@ const { photos } = Astro.props as Props
         if (!(event instanceof CustomEvent) || !Array.isArray(event.detail)) return
 
         const allowed = new Set(event.detail.map(String))
-        visibleItems = items.filter(item => allowed.has(item.id))
+        visibleItems = orderedItems.filter(item => allowed.has(item.id))
         measureLayout()
         scheduleRender()
       }
