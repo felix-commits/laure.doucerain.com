@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { X } from 'lucide-react'
 import type { ActiveFilters } from '../utils/photoIndex'
 import Facet from './Facet'
 
@@ -61,11 +62,13 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
         />
         {filters.q && (
           <button
+            type="button"
             onClick={() => updateQuery('')}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] cursor-pointer bg-transparent border-0 p-0"
+            aria-label="Effacer la recherche"
             title="Effacer la recherche"
           >
-            &times;
+            <X className="w-3.5 h-3.5" />
           </button>
         )}
       </div>

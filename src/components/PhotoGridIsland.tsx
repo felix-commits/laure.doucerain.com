@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content'
+import { ArrowRight, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { applyFilters, type ActiveFilters, type PhotoIndex } from '../utils/photoIndex'
 import Filters from './Filters'
@@ -212,19 +213,7 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
             aria-label="Fermer les filtres"
             title="Fermer"
           >
-            <svg
-              className="w-3.5 h-3.5"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+            <X className="w-3.5 h-3.5" />
             <span>fermer</span>
           </button>
         </div>
@@ -239,9 +228,10 @@ export default function PhotoGridIsland({ index, photosById }: Props) {
           <button
             type="button"
             onClick={() => setIsOpenMobile(false)}
-            className="text-xs font-mono lowercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline hover:font-bold cursor-pointer bg-transparent border-0 p-0"
+            className="inline-flex items-center gap-1 text-xs font-mono lowercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline hover:font-bold cursor-pointer bg-transparent border-0 p-0"
           >
-            afficher {activeCount} photo{activeCount > 1 ? 's' : ''} &rarr;
+            afficher {activeCount} photo{activeCount > 1 ? 's' : ''}
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

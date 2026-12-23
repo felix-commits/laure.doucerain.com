@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions'
+import { Settings2 } from '@lucide/astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import '../styles/global.css'
 
@@ -75,19 +76,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laure.do
             title="Filtres & recherche"
             class="group lg:hidden relative inline-flex items-center justify-center p-1 bg-transparent border-0 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none"
           >
-            <!-- Hamburger icon (3 bars that fill on hover) -->
-            <svg
-              class="w-4 h-4"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-            >
-              <rect x="3" y="5" width="18" height="2" rx="1" class="transition-colors group-hover:fill-current" />
-              <rect x="3" y="11" width="18" height="2" rx="1" class="transition-colors group-hover:fill-current" />
-              <rect x="3" y="17" width="18" height="2" rx="1" class="transition-colors group-hover:fill-current" />
-            </svg>
+            <Settings2 class="w-4 h-4 transition-colors group-hover:fill-current" stroke-width={1.75} />
           </button>
         )}
         <ThemeToggle />

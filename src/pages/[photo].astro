@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { ArrowLeft, ArrowRight } from '@lucide/astro'
 import type { CollectionEntry } from 'astro:content'
 import { getCollection } from 'astro:content'
 import Main from '../layouts/Main.astro'
@@ -37,7 +38,10 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
     class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none"
   >
     <div class="flex items-center gap-2">
-      <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-1"> &larr; retour </a>
+      <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-0.5 sm:gap-1">
+        <ArrowLeft class="w-3.5 h-3.5" />
+        retour
+      </a>
       <span class="text-[var(--color-text-muted)]">/</span>
       <span class="text-[var(--color-text-muted)] truncate max-w-[160px] sm:max-w-none">
         {photo.data.id || photo.id}
@@ -45,17 +49,21 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
     </div>
 
     <!-- Prev / Next navigation -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-1 sm:gap-3">
       {
         prevPhoto ? (
           <a
             href={`/${prevPhoto.id}`}
-            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+            class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
           >
-            &larr; précédente
+            <ArrowLeft class="w-3.5 h-3.5" />
+            précédente
           </a>
         ) : (
-          <span class="text-[var(--color-text-disabled)] cursor-not-allowed">&larr; précédente</span>
+          <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed">
+            <ArrowLeft class="w-3.5 h-3.5" />
+            précédente
+          </span>
         )
       }
       <span class="text-[var(--color-border)]">|</span>
@@ -63,12 +71,16 @@ const photoTitle = photo.data.comment || photo.data.id || photo.id
         nextPhoto ? (
           <a
             href={`/${nextPhoto.id}`}
-            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+            class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
           >
-            suivante &rarr;
+            suivante
+            <ArrowRight class="w-3.5 h-3.5" />
           </a>
         ) : (
-          <span class="text-[var(--color-text-disabled)] cursor-not-allowed">suivante &rarr;</span>
+          <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed">
+            suivante
+            <ArrowRight class="w-3.5 h-3.5" />
+          </span>
         )
       }
     </div>
