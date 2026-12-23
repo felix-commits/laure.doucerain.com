@@ -1,25 +1,17 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content'
-import { buildPhotoIndex } from '../utils/photoIndex'
-import PhotoGridIsland from '../components/PhotoGridIsland'
-import PhotoGrid from '../components/PhotoGrid.astro'
+import { getCollection } from 'astro:content'
+import GalleryApp from '../components/GalleryApp'
 import Main from '../layouts/Main.astro'
+import { orderPhotosDeterministically } from '../lib/gallery'
+import { toGalleryPhoto } from '../utils/gallery.server'
+import { loadMediaManifest } from '../utils/media.server'
 
-const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 10)
-const index = buildPhotoIndex(photos)
-const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
+const allPhotos = await getCollection('photos')
+const photos = orderPhotosDeterministically(allPhotos)
+const manifest = loadMediaManifest()
+const galleryPhotos = photos.map((photo) => toGalleryPhoto(photo, manifest.photos[photo.id]))
 ---
 
-<Main title="Œuvres sur papier" activePage="gallery">
-  <div class="flex flex-col lg:flex-row flex-1 min-h-[calc(100vh-var(--header-height))]">
-    <!-- Main Photo Gallery Grid -->
-    <div class="flex-1 min-w-0">
-      <PhotoGrid photos={photos} />
-    </div>
-
-    <!-- Sticky Filters Sidebar -->
-    <div class="w-full lg:w-80 lg:min-w-[20rem] lg:max-w-xs shrink-0 lg:sticky lg:top-[var(--header-height)] lg:h-[calc(100vh-var(--header-height))]">
-      <PhotoGridIsland photosById={photosById} index={index} client:load />
-    </div>
-  </div>
+<Main title="Œuvres sur papier" showFiltersToggle>
+  <GalleryApp photos={galleryPhotos} client:load />
 </Main>

@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets'
 import { ArrowLeft, ArrowRight } from '@lucide/astro'
-import type { CollectionEntry } from 'astro:content'
-import { getCollection } from 'astro:content'
-import Main from '../layouts/Main.astro'
-import { enumLabels } from '../components/PhotoGridIsland'
+import { getCollection, type CollectionEntry } from 'astro:content'
 import ChipExclusive from '../components/ChipExclusive.astro'
 import ChipExtensive from '../components/ChipExtensive.astro'
+import Main from '../layouts/Main.astro'
+import { enumLabels } from '../lib/facets'
+import { buildMediaSrcSet, chooseFallbackWidth, getDetailImageSizes, mediaAssetUrl } from '../lib/media'
+import { loadMediaManifest } from '../utils/media.server'
 
 export async function getStaticPaths() {
   const posts = await getCollection('photos')
@@ -26,108 +26,101 @@ interface Props {
   nextPhoto?: CollectionEntry<'photos'> | null
 }
 
-const { photo, prevPhoto, nextPhoto } = Astro.props as Props
-const imagePath = photo.data.image ? photo.data.image.split('/api/files/photos/')[1] : ''
-const imageUrl = imagePath ? `${import.meta.env.R2_URL}/${photo.data.collectionId}/${imagePath}` : ''
+const { photo, prevPhoto, nextPhoto } = Astro.props
+const image = loadMediaManifest().photos[photo.id]
 const photoTitle = photo.data.comment || photo.data.id || photo.id
+const imageSrc = image ? mediaAssetUrl(image.key, chooseFallbackWidth(image, 1080)) : ''
+const imageSrcSet = image ? buildMediaSrcSet(image) : undefined
+const imageSizes = image ? getDetailImageSizes(image.width, image.height) : undefined
 ---
 
-<Main title={photo.data.id || photo.id} activePage="gallery">
-  <!-- Sub-header Navigation Bar -->
-  <div
-    class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none"
-  >
+<Main title={photo.data.id || photo.id}>
+  <div class="w-full border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4 py-2 flex items-center justify-between text-xs font-mono select-none">
     <div class="flex items-center gap-2">
       <a href="/" class="text-[var(--color-text-primary)] hover:underline flex items-center gap-0.5 sm:gap-1">
-        <ArrowLeft class="w-3.5 h-3.5" />
+        <ArrowLeft class="w-3.5 h-3.5" aria-hidden="true" />
         retour
       </a>
-      <span class="text-[var(--color-text-muted)]">/</span>
+      <span class="text-[var(--color-text-muted)]" aria-hidden="true">
+        /
+      </span>
       <span class="text-[var(--color-text-muted)] truncate max-w-[160px] sm:max-w-none">
         {photo.data.id || photo.id}
       </span>
     </div>
 
-    <!-- Prev / Next navigation -->
-    <div class="flex items-center gap-1 sm:gap-3">
-      {
-        prevPhoto ? (
-          <a
-            href={`/${prevPhoto.id}`}
-            class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
-          >
-            <ArrowLeft class="w-3.5 h-3.5" />
-            précédente
-          </a>
-        ) : (
-          <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed">
-            <ArrowLeft class="w-3.5 h-3.5" />
-            précédente
-          </span>
-        )
-      }
-      <span class="text-[var(--color-border)]">|</span>
-      {
-        nextPhoto ? (
-          <a
-            href={`/${nextPhoto.id}`}
-            class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
-          >
-            suivante
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        ) : (
-          <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed">
-            suivante
-            <ArrowRight class="w-3.5 h-3.5" />
-          </span>
-        )
-      }
-    </div>
+    <nav class="flex items-center gap-1 sm:gap-3" aria-label="Navigation entre les photos">
+      {prevPhoto ? (
+        <a
+          href={`/${prevPhoto.id}`}
+          class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+        >
+          <ArrowLeft class="w-3.5 h-3.5" aria-hidden="true" />
+          précédente
+        </a>
+      ) : (
+        <span
+          class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed"
+          aria-disabled="true"
+        >
+          <ArrowLeft class="w-3.5 h-3.5" aria-hidden="true" />
+          précédente
+        </span>
+      )}
+      <span class="text-[var(--color-border)]" aria-hidden="true">
+        |
+      </span>
+      {nextPhoto ? (
+        <a
+          href={`/${nextPhoto.id}`}
+          class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:underline"
+        >
+          suivante
+          <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+      ) : (
+        <span
+          class="inline-flex items-center gap-0.5 sm:gap-1 text-[var(--color-text-disabled)] cursor-not-allowed"
+          aria-disabled="true"
+        >
+          suivante
+          <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+        </span>
+      )}
+    </nav>
   </div>
 
-  <!-- Main Split Layout -->
   <div class="flex flex-col lg:flex-row flex-1 min-h-[calc(100vh-var(--header-height)-37px)]">
-    <!-- Photo Main Display Container -->
-    <div
-      class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[var(--color-media-bg)] overflow-hidden min-h-[50vh] lg:min-h-0"
-    >
-      {
-        imageUrl ? (
-          <div class="relative max-w-full max-h-[75vh] flex items-center justify-center shadow-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
-            <Image
-              src={imageUrl}
-              alt={photoTitle}
-              class="max-h-[75vh] w-auto max-w-full object-contain"
-              inferSize={true}
-              quality="high"
-              format="webp"
-            />
-          </div>
-        ) : (
-          <div class="text-xs font-mono text-[var(--color-text-muted)]">Aucun aperçu disponible</div>
-        )
-      }
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[var(--color-media-bg)] overflow-hidden min-h-[50vh] lg:min-h-0">
+      {image && imageSrc ? (
+        <div class="relative max-w-full max-h-[75vh] flex items-center justify-center shadow-2xl border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <img
+            src={imageSrc}
+            srcset={imageSrcSet}
+            sizes={imageSizes}
+            width={image.width}
+            height={image.height}
+            alt={photoTitle}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="max-h-[75vh] w-auto max-w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div class="text-xs font-mono text-[var(--color-text-muted)]">Aucun aperçu disponible</div>
+      )}
     </div>
 
-    <!-- Metadata Sidebar / Panel -->
-    <aside
-      class="w-full lg:w-96 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--color-border)] bg-[var(--color-bg)] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto"
-    >
+    <aside class="w-full lg:w-96 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--color-border)] bg-[var(--color-bg)] p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
       <div class="space-y-6">
-        <!-- Photo Header / ID -->
         <div class="space-y-1.5 pb-4 border-b border-[var(--color-border)]">
-          <h1 class="text-lg font-bold tracking-tight text-[var(--color-text-primary)]">
-            {photo.data.id || photo.id}
-          </h1>
-          {
-            photo.data.comment && (
-              <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{photo.data.comment}</p>
-            )
-          }
+          <h1 class="text-lg font-bold tracking-tight text-[var(--color-text-primary)]">{photo.data.id || photo.id}</h1>
+          {photo.data.comment && (
+            <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{photo.data.comment}</p>
+          )}
         </div>
 
-        <!-- Facets Definition List -->
         <dl class="flex flex-col">
           <ChipExclusive name="Période" data={photo.data.periods} labels={enumLabels.periods} />
           <ChipExclusive name="Lieu" data={photo.data.locations} labels={enumLabels.locations} />

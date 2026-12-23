@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laure.doucerain.com/sitemap-index.xml

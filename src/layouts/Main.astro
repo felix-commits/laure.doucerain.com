@@ -7,10 +7,10 @@ import '../styles/global.css'
 interface Props {
   title?: string
   description?: string
-  activePage?: string
+  showFiltersToggle?: boolean
 }
 
-const { title = 'Laure Doucerain', description = 'Œuvres sur papier', activePage } = Astro.props
+const { title = 'Laure Doucerain', description = 'Œuvres sur papier', showFiltersToggle = false } = Astro.props
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laure.doucerain.com')
 ---
@@ -23,7 +23,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laure.do
     <title>{`${title} — Laure Doucerain`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -68,15 +69,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laure.do
 
       <!-- Right: Actions & Theme Switcher -->
       <div class="flex items-center gap-2">
-        {activePage === 'gallery' && (
+        {showFiltersToggle && (
           <button
             type="button"
             id="mobile-filters-toggle"
             aria-label="Ouvrir les filtres et recherche"
+            aria-expanded="false"
+            aria-controls="mobile-filters-dialog"
+            aria-haspopup="dialog"
             title="Filtres & recherche"
-            class="group lg:hidden relative inline-flex items-center justify-center p-1 bg-transparent border-0 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none"
+            class="group lg:hidden relative inline-flex items-center justify-center p-1 bg-transparent border-0 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
           >
-            <Settings2 class="w-4 h-4 transition-colors group-hover:fill-current" stroke-width={1.75} />
+            <Settings2
+              class="w-4 h-4 transition-colors group-hover:fill-current"
+              stroke-width={1.75}
+              aria-hidden="true"
+            />
           </button>
         )}
         <ThemeToggle />

@@ -1,0 +1,8 @@
+dist
+node_modules
+.astro
+.cache
+public/media
+pnpm-lock.yaml
+playwright-report
+test-results
