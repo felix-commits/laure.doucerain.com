@@ -1,0 +1,22 @@
+/*
+  ! Access-Control-Allow-Origin
+  TDM-Reservation: 1
+  TDM-Policy: https://laure.doucerain.com/droits-auteur/
+  X-Robots-Tag: noai, noimageai
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/ard.json
+  Content-Type: application/ai-catalog+json
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+
+/.well-known/tdmrep.json
+  Content-Type: application/json; charset=utf-8

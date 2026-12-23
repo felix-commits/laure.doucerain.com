@@ -1,0 +1,71 @@
+# Laure Doucerain — politique d’accès automatisé
+#
+# Seuls les robots de moteurs de recherche classiques listés ci-dessous
+# peuvent explorer le site, y compris ses images, pour l’indexation et
+# l’affichage de résultats de recherche. Les signaux de contenu précisent
+# qu’aucun autre usage par un système d’IA n’est autorisé.
+
+User-Agent: Googlebot
+User-Agent: Googlebot-Image
+User-Agent: Googlebot-News
+User-Agent: Googlebot-Video
+User-Agent: Bingbot
+User-Agent: Applebot
+User-Agent: DuckDuckBot
+User-Agent: YandexBot
+User-Agent: Baiduspider
+User-Agent: Slurp
+User-Agent: Qwantify
+User-Agent: MojeekBot
+User-Agent: SeznamBot
+User-Agent: Yeti
+User-Agent: PetalBot
+User-Agent: Bravebot
+Content-Signal: ai-train=no, search=yes, ai-input=no
+Allow: /
+
+# Robots, navigateurs et agents d’IA : accès strictement interdit.
+# Cette liste explicite complète la règle par défaut ci-dessous.
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: OAI-AdsBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-Code
+User-Agent: anthropic-ai
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Google-CloudVertexBot
+User-Agent: Applebot-Extended
+User-Agent: BingPreview
+User-Agent: Copilot
+User-Agent: CCBot
+User-Agent: Bytespider
+User-Agent: Amazonbot
+User-Agent: meta-externalagent
+User-Agent: meta-externalfetcher
+User-Agent: facebookexternalhit
+User-Agent: FacebookBot
+User-Agent: Diffbot
+User-Agent: Omgilibot
+User-Agent: ImagesiftBot
+User-Agent: YouBot
+User-Agent: AI2Bot
+User-Agent: Ai2Bot-Dolma
+User-Agent: cohere-ai
+User-Agent: cohere-training-data-crawler
+User-Agent: MistralAI-User
+User-Agent: PanguBot
+User-Agent: Kangaroo Bot
+User-Agent: ChatGLM-Spider
+User-Agent: DeepSeekBot
+Content-Signal: ai-train=no, search=no, ai-input=no
+Disallow: /
+
+# Tout autre robot, scraper ou client automatisé est refusé par défaut.
+User-Agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=no
+Disallow: /

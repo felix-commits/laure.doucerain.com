@@ -1,0 +1,18 @@
+---
+import Main from '../layouts/Main.astro'
+---
+
+<Main title="Page introuvable">
+  <section class="flex-1 flex items-center justify-center px-5 py-16 text-center">
+    <div class="max-w-md">
+      <p class="mb-3 font-mono text-xs uppercase tracking-wide text-[var(--color-text-muted)]">Erreur 404</p>
+      <h1 class="mb-4 text-3xl font-bold tracking-tight">Cette page n’existe pas.</h1>
+      <p class="mb-6 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        Le contenu demandé est introuvable ou n’est plus disponible à cette adresse.
+      </p>
+      <a href="/" class="inline-block font-mono text-xs underline underline-offset-4 hover:text-[var(--color-text-secondary)]">
+        Retour aux œuvres
+      </a>
+    </div>
+  </section>
+</Main>

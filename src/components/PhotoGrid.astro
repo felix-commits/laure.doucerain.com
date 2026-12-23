@@ -42,6 +42,8 @@ const { photos } = Astro.props as Props
                     src={imageUrl}
                     alt={photo.data.id}
                     inferSize
+                    widths={[320, 640, 960]}
+                    sizes="(min-width: 1280px) calc(25vw - 120px), (min-width: 1024px) calc(50vw - 204px), (min-width: 640px) calc(50vw - 44px), calc(100vw - 40px)"
                     quality={95}
                     format="webp"
                     class="block max-w-full max-h-full w-auto h-auto object-contain"
@@ -146,6 +148,18 @@ const { photos } = Astro.props as Props
         } catch {
           // Storage can be unavailable in privacy modes.
         }
+      }
+
+      function prioritizeInitialImages() {
+        if (window.scrollY > 0) return
+
+        visibleItems.slice(0, 4).forEach((item, index) => {
+          const image = item.element.querySelector('img')
+          if (!image) return
+
+          image.loading = 'eager'
+          if (index === 0) image.setAttribute('fetchpriority', 'high')
+        })
       }
 
       function readScrollPosition() {
@@ -257,6 +271,7 @@ const { photos } = Astro.props as Props
         window.scrollTo(window.scrollX, savedScroll)
         render(true)
       }
+      prioritizeInitialImages()
 
       return {
         root,
