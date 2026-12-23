@@ -69,21 +69,20 @@
     const toggleButton = document.getElementById('theme-toggle')
     if (!toggleButton) return
 
-    // Remove existing listener by replacing or setting click handler
     toggleButton.onclick = () => {
       const currentTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
       const nextTheme = currentTheme === 'light' ? 'dark' : 'light'
 
       document.documentElement.dataset.theme = nextTheme
-      localStorage.setItem('theme', nextTheme)
+      try {
+        localStorage.setItem('theme', nextTheme)
+      } catch {
+        // The selected theme still applies when storage is unavailable
+      }
     }
   }
 
   // Set up on initial load and after Astro page transitions
   setupThemeToggle()
-  document.addEventListener('astro:after-swap', () => {
-    const savedTheme = localStorage.getItem('theme') || 'dark'
-    document.documentElement.dataset.theme = savedTheme
-    setupThemeToggle()
-  })
+  document.addEventListener('astro:after-swap', setupThemeToggle)
 </script>

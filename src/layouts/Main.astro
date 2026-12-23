@@ -33,15 +33,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laure.do
 
     <script is:inline>
       const getTheme = () => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme')
+        try {
+          const savedTheme = localStorage.getItem('theme')
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            return savedTheme
+          }
+        } catch {
+          // Fall back to the system preference when storage is unavailable
         }
-        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-          return 'light'
-        }
-        return 'dark'
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
       }
-      document.documentElement.dataset.theme = getTheme()
+      const applyTheme = () => {
+        document.documentElement.dataset.theme = getTheme()
+      }
+      applyTheme()
+      document.addEventListener('astro:after-swap', applyTheme)
     </script>
     <ClientRouter />
   </head>
