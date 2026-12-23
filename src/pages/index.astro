@@ -5,12 +5,12 @@ import PhotoGridIsland from '../components/PhotoGridIsland'
 import PhotoGrid from '../components/PhotoGrid.astro'
 import Main from '../layouts/Main.astro'
 
-const photos: CollectionEntry<'photos'>[] = await getCollection('photos')
+const photos: CollectionEntry<'photos'>[] = (await getCollection('photos')).slice(0, 10)
 const index = buildPhotoIndex(photos)
 const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
 ---
 
-<Main title="Galerie" activePage="gallery">
+<Main title="Œuvres sur papier" activePage="gallery">
   <div class="flex flex-col lg:flex-row flex-1 min-h-[calc(100vh-var(--header-height))]">
     <!-- Main Photo Gallery Grid -->
     <div class="flex-1 min-w-0">
@@ -18,9 +18,7 @@ const photosById = Object.fromEntries(photos.map(p => [p.id, p]))
     </div>
 
     <!-- Sticky Filters Sidebar -->
-    <div
-      class="w-full lg:w-80 lg:min-w-[20rem] lg:max-w-xs shrink-0 lg:sticky lg:top-[var(--header-height)] lg:h-[calc(100vh-var(--header-height))]"
-    >
+    <div class="w-full lg:w-80 lg:min-w-[20rem] lg:max-w-xs shrink-0 lg:sticky lg:top-[var(--header-height)] lg:h-[calc(100vh-var(--header-height))]">
       <PhotoGridIsland photosById={photosById} index={index} client:load />
     </div>
   </div>

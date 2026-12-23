@@ -1,5 +1,5 @@
 {
-  "name": "doucerain.com",
+  "name": "laure.doucerain.com",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -11,21 +11,21 @@
     "deploy": "wrangler pages deploy dist"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.5",
-    "@lucide/astro": "^1.44.0",
-    "@types/react": "^19.3.0",
+    "@astrojs/react": "^7.1.11",
+    "@lucide/astro": "^1.96.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.3.2",
-    "astro-loader-pocketbase": "^4.0.6",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "astro": "^7.5.3",
+    "astro-loader-pocketbase": "^4.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "packageManager": "pnpm@10.26.1+sha512.664074abc367d2c9324fdc18037097ce0a8f126034160f709928e9e9f95d98714347044e5c3164d65bd5da6c59c6be362b107546292a8eecb7999196e5ce58fa",
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@tailwindcss/vite": "^4.3.3",
-    "sharp": "^0.35.4",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   }
 }
