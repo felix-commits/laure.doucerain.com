@@ -56,7 +56,7 @@ export default function Filters({ filters, setFilters, labels }: FiltersProps) {
         <input
           type="search"
           placeholder="recherche par mot-clé..."
-          className="w-full bg-transparent text-[var(--color-text-primary)] placeholder-[var(--color-text-placeholder)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-text-primary)] focus:outline-none rounded px-3 py-2 text-xs font-mono transition-colors"
+          className="w-full bg-transparent text-[var(--color-text-primary)] placeholder-[var(--color-text-placeholder)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-text-primary)] focus:outline-none rounded-lg px-3 py-2 text-xs font-mono transition-colors"
           value={filters.q ?? ''}
           onChange={e => updateQuery(e.target.value)}
         />
