@@ -18,10 +18,7 @@ export default function PhotoCard({
   const fallbackWidth = image ? chooseFallbackWidth(image) : 0
 
   return (
-    <article
-      className="photo photo-card group flex flex-col border border-transparent hover:border-[var(--color-border-strong)] transition-colors duration-150 overflow-hidden"
-      data-id={photo.id}
-    >
+    <article className="photo photo-card flex flex-col border border-transparent overflow-hidden" data-id={photo.id}>
       <a
         href={photo.href}
         className="relative flex w-full aspect-[4/3] items-center justify-center overflow-hidden p-2 sm:p-2.5 select-none"
