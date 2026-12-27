@@ -1,4 +1,4 @@
-# Laure Doucerain — Œuvres sur papier
+# Œuvres sur papier
 
 Site déployé sur [laure.doucerain.com](https://laure.doucerain.com).
 
