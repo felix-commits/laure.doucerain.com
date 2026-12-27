@@ -1,6 +1,6 @@
 # Laure Doucerain — Œuvres sur papier
 
-Site du travail de Laure Doucerain, déployé sur [laure.doucerain.net](https://laure.doucerain.net).
+Site déployé sur [laure.doucerain.com](https://laure.doucerain.com).
 
 ## Architecture
 
@@ -14,7 +14,7 @@ Les œuvres, photographies, images et textes présentés sur le site sont la pro
 
 Le code source est publié sous licence EUPL v1.2. Voir [LICENCE.txt](LICENCE.txt).
 
-L’accès automatisé et l’utilisation par des systèmes d’intelligence artificielle sont interdits. Voir la page [Droits d’auteur](https://laure.doucerain.net/droits-auteur/).
+L’accès automatisé et l’utilisation par des systèmes d’intelligence artificielle sont interdits. Voir la page [Droits d’auteur](https://laure.doucerain.com/droits-auteur/).
 
 ## Développement local
 
